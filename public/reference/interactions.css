@@ -1,0 +1,212 @@
+/* The homepage artwork and layout use home.css. These rules support the local controls. */
+.reference-variant--mobile { display: none; }
+@media (max-width: 768px) {
+  .reference-variant--desktop { display: none; }
+  .reference-variant--mobile { display: block; }
+}
+.reference-page button,
+.reference-page [role="button"] { cursor: pointer; }
+.reference-page :focus-visible { outline: 2px solid #c4493a; outline-offset: 3px; }
+.reference-page .Header_subDropdown__7g_6n { z-index: 60; }
+.reference-page .Header_addArrow__7Co9X.reference-menu-open > .Header_subDropdown__7g_6n { display: flex; }
+.reference-mobile-menu-back { border: 0; background: none; color: #222; font-size: 13px; }
+.reference-page [class*="Header_listingHeader"]:has(.reference-mobile-menu-back) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.reference-page [class*="Header_listingHeader"] strong { font: 600 14px/20px Arial, sans-serif; }
+.reference-page .Header_callUs__ozeAD { position: relative; }
+.copy-feedback {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 9px;
+  border-radius: 5px;
+  background: #222;
+  color: white;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 80;
+}
+.reference-page [class*="HomeBanner_track"] { scrollbar-width: none; }
+.reference-page [class*="HomeBanner_track"]::-webkit-scrollbar { display: none; }
+.reference-page [class*="TrendingCategory_leftArrow"],
+.reference-page [class*="TrendingCategory_rightArrow"],
+.reference-page .arrowBox,
+.reference-page [class*="GoogleReviews_googleRewcitynme"] li { cursor: pointer; }
+.reference-page [class*="MediaCoverage_mediaCoverage"] { scroll-behavior: smooth; }
+body:has(.reference-dialog[open]) { overflow: hidden; }
+.reference-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(600px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  overflow: auto;
+  padding: 11px;
+  border: 1px solid #fff;
+  border-radius: 6px;
+  background: #f7f1eb;
+  color: #38231e;
+  box-shadow: 0 18px 55px #20102455;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.reference-dialog::backdrop { background: #38231e75; backdrop-filter: blur(5px); }
+.reference-dialog__inner {
+  position: relative;
+  min-height: 480px;
+  border: 1px solid #d9b2a4;
+  border-radius: 3px;
+  padding: 22px 35px 25px;
+}
+.reference-dialog__close {
+  position: absolute;
+  right: 14px;
+  top: 9px;
+  background: none;
+  border: 0;
+  color: #9b382a;
+  font: 30px/1 Arial, sans-serif;
+}
+.reference-dialog h2 {
+  text-align: center;
+  font: italic 48px/1.2 'Segoe Script', cursive;
+  font-weight: 400;
+}
+.reference-dialog__step { text-align: center; font: italic 15px/1.5 Georgia, serif; color: #755f58; }
+.reference-dialog h3 { margin: 12px 0 14px; font: 24px/1.2 Georgia, serif; }
+.reference-dialog label { display: block; margin: 0 0 17px; color: #513b33; font: 16px/1.4 Georgia, serif; }
+.reference-dialog input {
+  display: block;
+  width: 100%;
+  height: 43px;
+  padding: 4px 2px;
+  border: 0;
+  border-bottom: 1px solid #d39b57;
+  border-radius: 0;
+  background: transparent;
+  color: #38231e;
+  font: 20px Georgia, serif;
+}
+.reference-dialog__actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 25px; }
+.reference-dialog__links { display: grid; gap: 12px; }
+.reference-dialog__links a,
+.reference-dialog__links button { padding: 10px; color: #57372d; background: #fff9; border: 1px solid #d9b2a4; border-radius: 6px; text-align: left; }
+.reference-dialog__actions button {
+  padding: 11px 29px;
+  border: 2px solid #f7f1eb;
+  outline: 1px solid #d16a54;
+  border-radius: 28px;
+  background: #bb4b3c;
+  color: white;
+  font: 18px Georgia, serif;
+  cursor: pointer;
+}
+.reference-video { width: min(900px, calc(100vw - 28px)); background: #18121e; }
+.reference-video .reference-dialog__inner { min-height: 0; padding: 28px 0 0; border: 0; }
+.reference-video video { display: block; width: 100%; aspect-ratio: 16/9; }
+.reference-video .reference-dialog__close { color: white; top: -5px; right: 0; }
+.reference-contact {
+  width: min(355px, calc(100vw - 30px));
+  padding: 0;
+  background: #fafafa;
+  border: 0;
+  border-radius: 20px;
+  color: #222;
+  font-family: Arial, sans-serif;
+}
+.reference-contact::backdrop { background: #0009; backdrop-filter: none; }
+.reference-contact .reference-dialog__inner { border: 0; padding: 20px; min-height: 0; }
+.reference-contact .reference-dialog__close {
+  top: 20px;
+  right: 17px;
+  width: 24px;
+  height: 24px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  color: #666;
+  font-size: 22px;
+}
+.reference-contact__form { display: grid; gap: 24px; }
+.reference-contact__form h2 { font: 600 22px/1.2 Arial, sans-serif; text-align: left; margin: 2px 0 -5px; }
+.reference-contact .reference-contact__form h2 { font: 600 22px/1.2 Arial, sans-serif; text-align: left; }
+.reference-contact__form > input,
+.reference-contact__form > select,
+.reference-contact__phone {
+  width: 100%;
+  min-width: 0;
+  height: 47px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  color: #222;
+  background: transparent;
+  font: 14px Arial, sans-serif;
+}
+.reference-contact__form > input,
+.reference-contact__form > select { padding: 0 15px; }
+.reference-contact__phone { display: flex; }
+.reference-contact__phone select { width: 83px; padding: 0 10px; border: 0; border-right: 1px solid #ccc; background: transparent; }
+.reference-contact .reference-contact__phone input { min-width: 0; width: auto; height: 45px; flex: 1; border: 0; padding: 0 15px; background: transparent; font: 14px Arial, sans-serif; }
+.reference-contact__form label { display: flex; align-items: center; gap: 8px; margin: 0; font: 12px Arial, sans-serif; }
+.reference-contact .reference-contact__form label input { width: 18px; height: 18px; padding: 0; border: 0; accent-color: #f27869; }
+.reference-contact__form label span { color: #329443; }
+.reference-contact__actions { display: flex; gap: 10px; }
+.reference-contact__actions a,
+.reference-contact__actions button {
+  display: grid;
+  place-items: center;
+  min-height: 49px;
+  padding: 0 12px;
+  border: 1px solid #f27869;
+  border-radius: 10px;
+  font: 14px Arial, sans-serif;
+}
+.reference-contact__actions a { color: #c4493a; }
+.reference-contact__actions button { flex: 1; background: #f27869; color: white; }
+.reference-contact__form p { text-align: center; font: 11px/1.6 Arial, sans-serif; color: #555; }
+.reference-contact__form p a { color: #d9604f; }
+.reference-notice {
+  position: fixed;
+  z-index: 100;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(540px, calc(100vw - 24px));
+  padding: 14px 36px 14px 16px;
+  background: #1a0b2e;
+  color: white;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px #0003;
+  font: 14px/1.5 Arial, sans-serif;
+}
+.reference-notice a { color: #ffc7be; text-decoration: underline; }
+.reference-notice button { position: absolute; right: 10px; top: 8px; color: white; background: none; border: 0; font-size: 22px; }
+.reference-chat { position: fixed; z-index: 45; right: 14px; top: 45.5%; font: 14px/1.4 Arial, sans-serif; }
+.reference-chat__toggle { display: flex; align-items: center; gap: 9px; border: 0; background: none; cursor: pointer; }
+.reference-chat__toggle span { padding: 7px 10px; border-radius: 12px; background: white; color: #1a0b2e; box-shadow: 0 5px 18px #0002; font-size: 12px; }
+.reference-chat__toggle b { display: grid; place-items: center; position: relative; width: 54px; height: 54px; border-radius: 50%; background: #1a0b2e; color: white; font-size: 22px; box-shadow: 0 5px 20px #0003; }
+.reference-chat__toggle b::after { content: ''; position: absolute; right: 1px; bottom: 3px; width: 10px; height: 10px; border: 2px solid white; border-radius: 50%; background: #00bc81; }
+.reference-chat__panel { position: absolute; right: 0; bottom: 65px; width: min(320px, calc(100vw - 30px)); padding: 18px; background: white; color: #1a0b2e; border: 1px solid #e6dce5; border-radius: 16px; box-shadow: 0 6px 25px #0003; }
+.reference-chat__panel strong { font-size: 18px; }
+.reference-chat__panel p { margin: 12px 0; }
+.reference-chat__panel a { color: #b64235; text-decoration: underline; }
+.reference-chat__panel form { display: flex; gap: 6px; margin-top: 15px; }
+.reference-chat__panel input { min-width: 0; flex: 1; border: 1px solid #ccc; border-radius: 6px; padding: 6px; }
+.reference-chat__panel button { padding: 6px 9px; border: 0; border-radius: 6px; background: #1a0b2e; color: white; }
+@media (max-width: 600px) {
+  .reference-dialog__inner { min-height: 0; padding: 22px 16px; }
+  .reference-dialog h2 { font-size: 38px; }
+  .reference-chat { right: 8px; top: auto; bottom: 72px; }
+  .reference-chat__toggle b { width: 45px; height: 45px; }
+}
+.reference-dialog .reference-dialog__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 18px; }
+.reference-dialog .reference-dialog__chips label,
+.reference-dialog .reference-dialog__consent { display: flex; align-items: center; gap: 7px; margin: 0; }
+.reference-dialog .reference-dialog__chips label { border: 1px solid #d9b2a4; border-radius: 20px; padding: 6px 10px; }
+.reference-dialog input[type="radio"],
+.reference-dialog input[type="checkbox"] { width: 16px; height: 16px; padding: 0; margin: 0; accent-color: #bb4b3c; }
+.reference-dialog:not(.reference-contact) select,
+.reference-dialog textarea { display: block; width: 100%; border: 0; border-bottom: 1px solid #d39b57; background: transparent; color: #38231e; padding: 8px 2px; font: 16px Georgia, serif; }
