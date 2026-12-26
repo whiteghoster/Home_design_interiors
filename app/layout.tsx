@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { SITE_URL } from '@/lib/site-url'
+import './globals.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <link rel="stylesheet" href="/reference/home.css" />
         <link rel="stylesheet" href="/reference/interactions.css" />
+        <link rel="stylesheet" href="/reference/layout.css" />
       </head>
       <body>{children}</body>
     </html>

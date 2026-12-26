@@ -8,7 +8,6 @@ const SITE = ''
 const PHONE_DISPLAY = '+91 - 9513861777'
 const PHONE_TEL = 'tel:+919513861777'
 const ESTIMATE_URL = `${SITE}/in/free-home-interior-cost-estimator`
-const AI_URL = `${SITE}/ai-interior-design`
 const LOGIN_URL = `${SITE}/in/login`
 
 type SubLink = { label: string; href: string }
@@ -73,12 +72,6 @@ const NAV_ITEMS: NavItem[] = [
     ],
   },
   {
-    id: 'interior-designers',
-    label: 'Interior Designers',
-    href: `${SITE}/in/interior-designers`,
-    badge: 'NEW',
-  },
-  {
     id: 'our-portfolio',
     label: 'Our Portfolio',
     href: `${SITE}/in/interior-design-stories`,
@@ -89,7 +82,6 @@ const NAV_ITEMS: NavItem[] = [
     items: [
       { label: 'FAQs', href: `${SITE}/in/faqs` },
       { label: 'Contact Us', href: `${SITE}/in/contact-us` },
-      { label: 'AI Interior Design', href: AI_URL },
       { label: 'Login', href: LOGIN_URL },
     ],
   },
@@ -426,28 +418,6 @@ export function SiteHeader() {
 
             <ul className="flex shrink-0 items-center gap-2 min-[1367px]:gap-3">
               <li>
-                <a
-                  href={AI_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="AI Interior Design — free"
-                  className="group relative flex rounded-[10px] bg-[linear-gradient(90deg,#ff2cfb,#00f0ff)] p-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="flex size-[33px] items-center justify-center rounded-[9px] bg-secondary text-[12px] font-black tracking-[-0.05em] text-secondary-foreground"
-                  >
-                    AI
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="absolute -bottom-1 left-1/2 flex h-[11px] w-[26px] -translate-x-1/2 items-center justify-center rounded-[5px] bg-[#ff8d0b] text-[7px] font-bold leading-none text-secondary transition-transform duration-300 group-hover:scale-110"
-                  >
-                    FREE
-                  </span>
-                </a>
-              </li>
-              <li>
                 <CallUsButton />
               </li>
               <li>
@@ -610,15 +580,6 @@ export function SiteHeader() {
                     className="text-muted-foreground underline-offset-4 hover:text-primary-action hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
                   >
                     Login / Sign Up
-                  </a>
-                  <a
-                    href={AI_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={closeMobileMenu}
-                    className="font-bold text-foreground underline-offset-4 hover:text-primary-action hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-                  >
-                    AI Interior Design
                   </a>
                 </div>
               </div>

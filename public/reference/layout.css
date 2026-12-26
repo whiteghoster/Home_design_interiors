@@ -1,0 +1,44 @@
+.reference-variant {
+  width: 100%;
+  min-width: 0;
+}
+
+.reference-page {
+  width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.reference-page > main {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.reference-page section {
+  min-width: 0;
+}
+
+.reference-page .containerFull,
+.reference-page .mainContainer {
+  box-sizing: border-box;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.reference-page .containerFull {
+  max-width: 1600px;
+  padding-inline: clamp(16px, 2.5vw, 40px);
+}
+
+.reference-page .mainContainer {
+  max-width: 1350px;
+  padding-inline: clamp(16px, 2.5vw, 32px);
+}
+
+@media (max-width: 768px) {
+  .reference-page .containerFull,
+  .reference-page .mainContainer {
+    padding-inline: 16px;
+  }
+}

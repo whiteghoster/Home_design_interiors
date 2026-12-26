@@ -3506,20 +3506,6 @@
     }
   }
 
-  .reference-variant img:not([src$='.svg' i]):not([alt*='logo' i]),
-  .reference-variant video,
-  .reference-variant iframe,
-  .reference-variant a[href*='youtube.com'],
-  .reference-variant a[href*='youtu.be'] {
-    display: none !important;
-  }
-
-  .reference-variant *,
-  .reference-variant *::before,
-  .reference-variant *::after {
-    background-image: none !important;
-  }
-
   .seo-content {
     padding: 64px 0;
     background: var(--muted);

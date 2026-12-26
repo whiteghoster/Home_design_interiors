@@ -5,16 +5,21 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 type Dialog = { type: 'contest' | 'contact' } | { type: 'video'; src: string } | null
 
 const SITE = ''
-const cleanReferenceMarkup = (markup: string) =>
-  markup
-    .replace(/<(video|iframe)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
-    .replace(/<source\b[^>]*\/?>/gi, '')
-    .replace(/<img\b[^>]*>/gi, (image) => {
-      const src = image.match(/\bsrc=["']([^"']+)["']/i)?.[1] || ''
-      return /\.svg(?:[?#].*)?$/i.test(src) || /\balt=["'][^"']*\b(?:logo|icon)\b[^"']*["']/i.test(image)
-        ? image
-        : ''
-    })
+const removeUnavailableNavigation = (markup: string) =>
+  markup.replace(/<header\b[^>]*>[\s\S]*?<\/header>/i, (header) =>
+    header
+      .replace(/<li\b[^>]*\bid=["']interior-designers["'][^>]*>[\s\S]*?<\/li>/gi, '')
+      .replace(
+        /<a\b(?=[^>]*\bhref=["']\/(?:in\/interior-designers|ai-interior-design)(?:[?#][^"']*)?["'])[^>]*>[\s\S]*?<\/a>/gi,
+        '',
+      )
+      .replace(/<li\b[^>]*>\s*(?:<span\b[^>]*>NEW<\/span>\s*)?<\/li>/gi, ''),
+  )
+const prepareReferenceMarkup = (markup: string) =>
+  removeUnavailableNavigation(markup).replace(
+    /\/reference\/assets\/wedding-edit-banner-(web\.cec7d08d|mob\.6357fdc9)\.webp/g,
+    '/reference/assets/shaadi-edit-banner-$1.webp',
+  )
 const destinations: Record<string, string> = {
   'Book Free Consultation': '/in/free-home-interior-cost-estimator',
   'Book Consultation': '/in/free-home-interior-cost-estimator',
@@ -383,8 +388,8 @@ export function ReferenceHomepage({ html, mobileHtml }: { html: string; mobileHt
   return (
     <>
       <div ref={root}>
-        <div className="reference-variant reference-variant--desktop" dangerouslySetInnerHTML={{ __html: cleanReferenceMarkup(html) }} />
-        <div className="reference-variant reference-variant--mobile" dangerouslySetInnerHTML={{ __html: cleanReferenceMarkup(mobileHtml) }} />
+        <div className="reference-variant reference-variant--desktop" dangerouslySetInnerHTML={{ __html: prepareReferenceMarkup(html) }} />
+        <div className="reference-variant reference-variant--mobile" dangerouslySetInnerHTML={{ __html: prepareReferenceMarkup(mobileHtml) }} />
       </div>
       {notice && !dialog && (
         <div className="reference-notice" role="status">
