@@ -3506,6 +3506,133 @@
     }
   }
 
+  .reference-variant img:not([src$='.svg' i]):not([alt*='logo' i]),
+  .reference-variant video,
+  .reference-variant iframe,
+  .reference-variant a[href*='youtube.com'],
+  .reference-variant a[href*='youtu.be'] {
+    display: none !important;
+  }
+
+  .reference-variant *,
+  .reference-variant *::before,
+  .reference-variant *::after {
+    background-image: none !important;
+  }
+
+  .seo-content {
+    padding: 64px 0;
+    background: var(--muted);
+  }
+
+  .seo-content h2 {
+    margin: 0 0 16px;
+    color: var(--foreground);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.2;
+  }
+
+  .seo-content p {
+    max-width: 860px;
+    margin: 0 0 16px;
+    color: var(--muted-foreground);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .seo-content a,
+  .blog-page a {
+    color: var(--primary-action);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .blog-page {
+    min-height: 100vh;
+    padding: 48px 0 80px;
+  }
+
+  .blog-page__header {
+    margin-bottom: 36px;
+  }
+
+  .blog-page__eyebrow {
+    margin: 0 0 10px;
+    color: var(--primary-action);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .blog-page h1 {
+    margin: 0 0 14px;
+    color: var(--foreground);
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1.1;
+  }
+
+  .blog-page__intro {
+    max-width: 700px;
+    margin: 0;
+    color: var(--muted-foreground);
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+
+  .blog-page__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 20px;
+  }
+
+  .blog-page__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 230px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--card);
+  }
+
+  .blog-page__card h2 {
+    margin: 14px 0 10px;
+    color: var(--foreground);
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  .blog-page__card p {
+    margin: 0 0 20px;
+    color: var(--muted-foreground);
+    line-height: 1.65;
+  }
+
+  .blog-page__card time {
+    margin-top: auto;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+  }
+
+  .blog-page__category {
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 640px) {
+    .seo-content {
+      padding: 44px 0;
+    }
+
+    .blog-page {
+      padding-top: 32px;
+    }
+  }
+
   .price-section {
     padding: 0 16px;
     background: #ffffff;
