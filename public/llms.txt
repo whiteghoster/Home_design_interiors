@@ -1,0 +1,16 @@
+# Livora Interiors
+
+> Livora Interiors helps homeowners explore interior design ideas, modular kitchens, wardrobes, and complete home interiors.
+
+## Main pages
+
+- [Home](/): Interior design services, inspiration, and home planning.
+- [Blog](/blog): Interior design articles, home decor ideas, and practical guides.
+
+## Topics
+
+- Complete home interior design
+- Modular kitchen planning
+- Wardrobe design
+- Living room and bedroom ideas
+- Flooring, tile, and colour inspiration

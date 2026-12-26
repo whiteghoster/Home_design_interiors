@@ -5,6 +5,16 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 type Dialog = { type: 'contest' | 'contact' } | { type: 'video'; src: string } | null
 
 const SITE = ''
+const cleanReferenceMarkup = (markup: string) =>
+  markup
+    .replace(/<(video|iframe)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/<source\b[^>]*\/?>/gi, '')
+    .replace(/<img\b[^>]*>/gi, (image) => {
+      const src = image.match(/\bsrc=["']([^"']+)["']/i)?.[1] || ''
+      return /\.svg(?:[?#].*)?$/i.test(src) || /\balt=["'][^"']*\b(?:logo|icon)\b[^"']*["']/i.test(image)
+        ? image
+        : ''
+    })
 const destinations: Record<string, string> = {
   'Book Free Consultation': '/in/free-home-interior-cost-estimator',
   'Book Consultation': '/in/free-home-interior-cost-estimator',
@@ -373,8 +383,8 @@ export function ReferenceHomepage({ html, mobileHtml }: { html: string; mobileHt
   return (
     <>
       <div ref={root}>
-        <div className="reference-variant reference-variant--desktop" dangerouslySetInnerHTML={{ __html: html }} />
-        <div className="reference-variant reference-variant--mobile" dangerouslySetInnerHTML={{ __html: mobileHtml }} />
+        <div className="reference-variant reference-variant--desktop" dangerouslySetInnerHTML={{ __html: cleanReferenceMarkup(html) }} />
+        <div className="reference-variant reference-variant--mobile" dangerouslySetInnerHTML={{ __html: cleanReferenceMarkup(mobileHtml) }} />
       </div>
       {notice && !dialog && (
         <div className="reference-notice" role="status">
