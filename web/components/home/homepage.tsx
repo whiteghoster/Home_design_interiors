@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { ContactForm } from '@/components/contact/contact-form'
 import { LeadCapture } from '@/components/contact/lead-capture'
 import { AutoplayVideo } from '@/components/media/autoplay-video'
+import { HeroPanorama } from '@/components/home/hero-panorama'
 
 const featuredSpaces = [
   {
@@ -70,36 +71,7 @@ export function HomePage() {
             <Link className="text-link" href="#work">See our work <ArrowUpRight size={16} aria-hidden="true" /></Link>
           </div>
         </div>
-        <div className="hero-panorama" role="group" aria-label="Selected interior design work">
-          <figure className="hero-photo hero-photo-main">
-            <Image
-              src="/images/work/hero-living.webp"
-              alt="A complete living room with sculpted ceiling lines, layered lighting and comfortable seating"
-              fill
-              priority
-              sizes="(max-width: 760px) 100vw, 48vw"
-            />
-            <figcaption><span>01</span> Living spaces</figcaption>
-          </figure>
-          <figure className="hero-photo hero-photo-left">
-            <Image
-              src="/images/work/wardrobe-sunlight.webp"
-              alt="A sunlit room with a full wall of fitted wardrobes"
-              fill
-              sizes="(max-width: 760px) 50vw, 22vw"
-            />
-            <figcaption><span>02</span> Custom storage</figcaption>
-          </figure>
-          <figure className="hero-photo hero-photo-right">
-            <Image
-              src="/images/work/media-wall.webp"
-              alt="An illuminated decorative wall panel beside a fluted timber finish"
-              fill
-              sizes="(max-width: 760px) 50vw, 22vw"
-            />
-            <figcaption><span>03</span> Finishing details</figcaption>
-          </figure>
-        </div>
+        <HeroPanorama />
         <div className="hero-services" aria-label="Our services">
           <span>Full-home interiors</span><span>Kitchens</span><span>Bedrooms</span><span>Custom storage</span>
         </div>

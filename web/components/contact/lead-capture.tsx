@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ContactForm } from '@/components/contact/contact-form'
 import { SITE } from '@/lib/site-config'
 import {
@@ -12,21 +12,9 @@ import {
   SheetTitle,
 } from '@/components/ui/sheet'
 
-const promptKey = 'home-design-lead-prompted'
-
-function rememberPrompt() {
-  try {
-    window.sessionStorage.setItem(promptKey, '1')
-  } catch {
-    // The prompt still works when browser storage is unavailable.
-  }
-}
-
 export function LeadCapture() {
   const [open, setOpen] = useState(false)
   const [contactVisible, setContactVisible] = useState(false)
-  const promptHandled = useRef(false)
-  const contactVisibleRef = useRef(false)
 
   useEffect(() => {
     const contactSection = document.getElementById('contact')
@@ -34,7 +22,6 @@ export function LeadCapture() {
 
     const observer = new IntersectionObserver(([entry]) => {
       const visible = Boolean(entry?.isIntersecting)
-      contactVisibleRef.current = visible
       setContactVisible(visible)
     }, { threshold: 0.15 })
 
@@ -43,22 +30,7 @@ export function LeadCapture() {
   }, [])
 
   useEffect(() => {
-    try {
-      if (window.sessionStorage.getItem(promptKey)) return
-    } catch {
-      // Continue without session persistence when storage is unavailable.
-    }
-
-    const timer = window.setTimeout(() => {
-      if (promptHandled.current) return
-      promptHandled.current = true
-      if (window.location.hash === '#contact' || contactVisibleRef.current) {
-        rememberPrompt()
-        return
-      }
-      rememberPrompt()
-      setOpen(true)
-    }, 10000)
+    const timer = window.setTimeout(() => setOpen(true), 10000)
 
     return () => window.clearTimeout(timer)
   }, [])
