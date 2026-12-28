@@ -2,12 +2,14 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { AutoplayVideo } from '@/components/media/autoplay-video'
+import { createPageMetadata } from '@/lib/metadata'
 
-export const metadata = {
-  title: 'Our work',
+export const metadata = createPageMetadata({
+  title: 'Home Interior Design Projects',
   description: 'Explore completed interiors, kitchens, bedrooms, bathrooms and the details that bring a home together.',
-  alternates: { canonical: '/work' },
-}
+  path: '/work',
+  imageAlt: 'A finished living room from the Home Design Interiors project gallery',
+})
 
 const projects = [
   { title: 'A connected living space', category: 'Living', image: 'hero-living.webp', alt: 'A layered living room with a sculpted ceiling and warm lighting', shape: 'wide' },
@@ -66,7 +68,7 @@ export default function WorkPage() {
       <section className="work-page-intro page-wrap" aria-labelledby="work-page-title">
         <div className="work-page-intro-row">
           <h1 id="work-page-title">Homes, from room <em>to room.</em></h1>
-          <p>Interiors, kitchens and the details in between.</p>
+          <p>Completed home interiors, kitchens, bedrooms, bathrooms and custom storage, created around everyday life.</p>
         </div>
         <div className="work-page-categories" aria-label="Work categories">
           <span>Full-home interiors</span><span>Kitchens</span><span>Bedrooms</span><span>Bathrooms</span><span>Custom storage</span>

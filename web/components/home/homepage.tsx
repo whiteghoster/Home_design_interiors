@@ -64,6 +64,7 @@ export function HomePage() {
       <section className="hero-section page-wrap" aria-labelledby="hero-title">
         <div className="hero-centered-copy">
           <h1 id="hero-title">Rooms that work.<br /><em>Homes that feel.</em></h1>
+          <p className="hero-description">Thoughtful home interiors, fitted kitchens and custom storage, shaped around the way you live.</p>
           <div className="hero-actions">
             <Link className="button-primary" href="/#contact">Plan your home <ArrowRight size={16} aria-hidden="true" /></Link>
             <Link className="text-link" href="#work">See our work <ArrowUpRight size={16} aria-hidden="true" /></Link>

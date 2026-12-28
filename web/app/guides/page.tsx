@@ -2,11 +2,14 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { cms } from '@/lib/cms'
+import { createPageMetadata } from '@/lib/metadata'
 
-export const metadata = {
-  title: 'Design notes',
-  description: 'Ideas for planning comfortable, thoughtful home interiors.',
-}
+export const metadata = createPageMetadata({
+  title: 'Home Interior Design Guides',
+  description: 'Practical ideas for planning comfortable home interiors, kitchens, storage and thoughtful everyday spaces.',
+  path: '/guides',
+  imageAlt: 'Home interior design ideas and guides from Home Design Interiors',
+})
 
 export default async function GuidesPage() {
   const entries = (await cms.getEntries('guides')).filter((entry) => entry.data.status === 'published')
