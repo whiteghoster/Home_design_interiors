@@ -425,7 +425,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .hero-section { padding-block: 18px 44px; }
   .hero-centered-copy { padding-block: 18px; }
   .hero-centered-copy h1 { margin: 8px auto 18px; }
-  .hero-centered-copy h1 { max-width: 680px; font-size: clamp(50px, 9vw, 72px); }
+  .hero-centered-copy h1 { max-width: 680px; font-size: clamp(44px, 8.5vw, 64px); }
   .hero-description { max-width: 52ch; }
   .hero-panorama { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .hero-photo-main { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 1.38; }
@@ -477,7 +477,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .hero-actions .button-primary { min-height: 50px; }
   .hero-actions .text-link { justify-content: center; }
   .hero-note { margin-top: 20px; }
-  .hero-centered-copy h1 { font-size: clamp(44px, 9.7vw, 58px); }
+  .hero-centered-copy h1 { font-size: clamp(38px, 8.7vw, 46px); }
   .hero-panorama { display: block; margin-top: 14px; }
   .hero-photo-left, .hero-photo-right { display: none; }
   .hero-photo-main { aspect-ratio: 1.55; }
@@ -512,7 +512,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 @media (max-width: 360px) {
   .header-inner { gap: 8px; }
   .brand-name { font-size: 19px; }
-  .hero-centered-copy h1 { font-size: clamp(36px, 10.5vw, 40px); }
+  .hero-centered-copy h1 { font-size: clamp(34px, 10vw, 38px); }
   .hero-actions { align-items: stretch; flex-direction: column; gap: 8px; }
   .hero-actions > * { justify-content: center; }
   .hero-actions .button-primary { width: 100%; }
