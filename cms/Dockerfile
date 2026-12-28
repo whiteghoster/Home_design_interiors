@@ -22,6 +22,8 @@ RUN \
 # Rebuild the source code only when needed
 FROM base AS builder
 WORKDIR /app
+ARG NEXT_PUBLIC_SERVER_URL
+ENV NEXT_PUBLIC_SERVER_URL=${NEXT_PUBLIC_SERVER_URL}
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
@@ -50,6 +52,7 @@ RUN adduser --system --uid 1001 nextjs
 
 # Remove this line if you do not have this folder
 COPY --from=builder /app/public ./public
+RUN mkdir -p ./public/media && chown -R nextjs:nodejs ./public/media
 
 # Set the correct permission for prerender cache
 RUN mkdir .next

@@ -62,6 +62,14 @@ The import creates the initial Website content global, portfolio items, and miss
 
 Payload media files are stored in cms/public/media by default; MEDIA_DIR can point to another directory. Production deployments must persist that directory or configure a Payload storage adapter so uploaded files remain available across deploys.
 
+### Production deployment
+
+Deploy `web/` as the public Next.js app, with `PAYLOAD_URL`, `NEXT_PUBLIC_SITE_URL`, and `INQUIRY_API_SECRET` configured in the deployment environment. Set `PAYLOAD_URL` before the web build because `next.config.mjs` uses it to allow Payload media images.
+
+Build the CMS container from the repository root with `docker build --build-arg NEXT_PUBLIC_SERVER_URL=https://cms.example.com -t home-design-cms ./cms`, replacing the example with the public CMS origin. Run it with a production MongoDB `DATABASE_URL`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SERVER_URL`, `NEXT_PUBLIC_WEB_URL`, `NEXT_PUBLIC_SITE_URL`, and the same `INQUIRY_API_SECRET` used by web. Keep `cms/public/media` on persistent storage mounted at `/app/public/media`, or configure a Payload storage adapter.
+
+For a new production database, run `pnpm seed:website` from `cms/` in a one-off job using the production environment. Run it from the repository checkout so the seed script can access the sibling `web/` seed data. It creates the Website content and missing media and projects; it does not seed Guides. For local Docker MongoDB, use `pnpm seed:website:docker` instead.
+
 ## How it works
 
 The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:
