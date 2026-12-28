@@ -1,53 +1,51 @@
-'use client'
+"use client";
 
-import Image from 'next/image'
-import { useEffect, useState } from 'react'
-import { ContactForm } from '@/components/contact/contact-form'
-import { SITE } from '@/lib/site-config'
+import Image from "next/image";
+import { ContactForm } from "@/components/contact/contact-form";
+import type { ContactFormContent } from "@/lib/payload";
+import { useLeadCapture } from "@/hooks/use-lead-capture";
 import {
   Sheet,
   SheetContent,
   SheetDescription,
   SheetHeader,
   SheetTitle,
-} from '@/components/ui/sheet'
+} from "@/components/ui/sheet";
 
-export function LeadCapture() {
-  const [open, setOpen] = useState(false)
-  const [contactVisible, setContactVisible] = useState(false)
-
-  useEffect(() => {
-    const contactSection = document.getElementById('contact')
-    if (!contactSection) return
-
-    const observer = new IntersectionObserver(([entry]) => {
-      const visible = Boolean(entry?.isIntersecting)
-      setContactVisible(visible)
-    }, { threshold: 0.15 })
-
-    observer.observe(contactSection)
-    return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setOpen(true), 10000)
-
-    return () => window.clearTimeout(timer)
-  }, [])
+export function LeadCapture({
+  phone,
+  whatsappUrl,
+  whatsappIcon,
+  eyebrow,
+  title,
+  description,
+  formCopy,
+}: {
+  phone: string;
+  whatsappUrl: string;
+  whatsappIcon: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  formCopy?: ContactFormContent;
+}) {
+  const { open, setOpen, contactVisible } = useLeadCapture();
 
   return (
     <>
       {!contactVisible && !open && (
         <a
           className="floating-whatsapp"
-          href={SITE.phone.whatsappHref}
+          href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Message us on WhatsApp at ${SITE.phone.display}`}
-          title={`WhatsApp ${SITE.phone.display}`}
+          aria-label={"Message us on WhatsApp at " + phone}
+          title={"WhatsApp " + phone}
         >
           <span className="floating-whatsapp-icon" aria-hidden="true">
-            <Image src="/whatsapp.png" alt="" width={48} height={48} />
+            {whatsappIcon && (
+              <Image src={whatsappIcon} alt="" width={48} height={48} />
+            )}
           </span>
         </a>
       )}
@@ -55,15 +53,15 @@ export function LeadCapture() {
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="bottom" className="lead-dialog-panel">
           <SheetHeader className="lead-dialog-header">
-            <span className="lead-dialog-eyebrow">HOME DESIGN INTERIORS</span>
-            <SheetTitle className="lead-dialog-title">Request a callback.</SheetTitle>
+            <span className="lead-dialog-eyebrow">{eyebrow}</span>
+            <SheetTitle className="lead-dialog-title">{title}</SheetTitle>
             <SheetDescription className="lead-dialog-description">
-              Share your name and number. State is optional.
+              {description}
             </SheetDescription>
           </SheetHeader>
-          <ContactForm />
+          <ContactForm copy={formCopy} />
         </SheetContent>
       </Sheet>
     </>
-  )
+  );
 }

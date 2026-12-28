@@ -37,6 +37,8 @@ export const Pages: CollectionConfig<'pages'> = {
     slug: true,
   },
   admin: {
+    description:
+      'Payload template pages. The sibling web app uses Website content, Projects, and Guides instead.',
     defaultColumns: ['title', 'slug', 'updatedAt'],
     livePreview: {
       url: ({ data, req }) =>

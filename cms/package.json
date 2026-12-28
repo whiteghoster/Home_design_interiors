@@ -1,6 +1,7 @@
 {
   "name": "home-design-cms",
   "version": "1.0.0",
+  "packageManager": "pnpm@10.32.1",
   "description": "Website template for Payload",
   "license": "MIT",
   "type": "module",
@@ -15,6 +16,8 @@
     "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
     "lint:fix": "cross-env NODE_OPTIONS=--no-deprecation eslint . --fix",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
+    "seed:website": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/seed-website.ts",
+    "seed:website:docker": "cross-env NODE_OPTIONS=--no-deprecation DATABASE_URL=mongodb://127.0.0.1:27017/home-design-interiors tsx src/scripts/seed-website.ts",
     "reinstall": "cross-env NODE_OPTIONS=--no-deprecation rm -rf node_modules && rm pnpm-lock.yaml && pnpm --ignore-workspace install",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "test": "pnpm run test:int && pnpm run test:e2e",

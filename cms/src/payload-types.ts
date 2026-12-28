@@ -69,6 +69,9 @@ export interface Config {
   collections: {
     pages: Page;
     posts: Post;
+    guides: Guide;
+    projects: Project;
+    inquiries: Inquiry;
     media: Media;
     categories: Category;
     users: User;
@@ -91,6 +94,9 @@ export interface Config {
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
+    guides: GuidesSelect<false> | GuidesSelect<true>;
+    projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    inquiries: InquiriesSelect<false> | InquiriesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -110,10 +116,12 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
+    website: Website;
     header: Header;
     footer: Footer;
   };
   globalsSelect: {
+    website: WebsiteSelect<false> | WebsiteSelect<true>;
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
   };
@@ -152,6 +160,8 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Payload template pages. The sibling web app uses Website content, Projects, and Guides instead.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
  */
@@ -221,6 +231,8 @@ export interface Page {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Payload template posts. The sibling web app uses the Guides collection for editorial articles.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts".
  */
@@ -390,6 +402,8 @@ export interface FolderInterface {
   createdAt: string;
 }
 /**
+ * Template categories; web portfolio grouping is edited in Website content and Projects.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "categories".
  */
@@ -774,6 +788,76 @@ export interface Form {
   createdAt: string;
 }
 /**
+ * Design guides displayed at /guides on the website.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "guides".
+ */
+export interface Guide {
+  id: string;
+  title: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  description: string;
+  image?: (string | null) | Media;
+  /**
+   * Use Markdown headings, lists, links, and emphasis for the article body.
+   */
+  body: string;
+  publishedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Portfolio items shown on the Work page and homepage.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects".
+ */
+export interface Project {
+  id: string;
+  title: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  category: string;
+  image: string | Media;
+  alt: string;
+  shape?: ('tall' | 'wide' | 'standard' | 'portrait') | null;
+  sortOrder: number;
+  publishedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Project inquiries submitted from the public website.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inquiries".
+ */
+export interface Inquiry {
+  id: string;
+  name: string;
+  email: string;
+  phone?: string | null;
+  propertyType: 'Apartment' | 'Independent home' | 'Villa';
+  bedrooms: number;
+  areaSqFt: number;
+  scope: 'Full home' | 'Selected rooms' | 'Kitchen & wardrobes';
+  finish: 'Essential' | 'Balanced' | 'Elevated';
+  message: string;
+  consent: boolean;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
@@ -970,6 +1054,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'posts';
         value: string | Post;
+      } | null)
+    | ({
+        relationTo: 'guides';
+        value: string | Guide;
+      } | null)
+    | ({
+        relationTo: 'projects';
+        value: string | Project;
+      } | null)
+    | ({
+        relationTo: 'inquiries';
+        value: string | Inquiry;
       } | null)
     | ({
         relationTo: 'media';
@@ -1210,6 +1306,58 @@ export interface PostsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "guides_select".
+ */
+export interface GuidesSelect<T extends boolean = true> {
+  title?: T;
+  generateSlug?: T;
+  slug?: T;
+  description?: T;
+  image?: T;
+  body?: T;
+  publishedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects_select".
+ */
+export interface ProjectsSelect<T extends boolean = true> {
+  title?: T;
+  generateSlug?: T;
+  slug?: T;
+  category?: T;
+  image?: T;
+  alt?: T;
+  shape?: T;
+  sortOrder?: T;
+  publishedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inquiries_select".
+ */
+export interface InquiriesSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  phone?: T;
+  propertyType?: T;
+  bedrooms?: T;
+  areaSqFt?: T;
+  scope?: T;
+  finish?: T;
+  message?: T;
+  consent?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1626,6 +1774,200 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "website".
+ */
+export interface Website {
+  id: string;
+  name: string;
+  tagline?: string | null;
+  description?: string | null;
+  siteUrl?: string | null;
+  brandIcon?: (string | null) | Media;
+  country?: string | null;
+  locale?: string | null;
+  currency?: string | null;
+  defaultSocialImage?: (string | null) | Media;
+  socialLinks?:
+    | {
+        label: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  homeSEO: {
+    title: string;
+    description?: string | null;
+    image?: (string | null) | Media;
+  };
+  workSEO: {
+    title: string;
+    description?: string | null;
+    image?: (string | null) | Media;
+  };
+  guidesSEO: {
+    title: string;
+    description?: string | null;
+    image?: (string | null) | Media;
+  };
+  headerLinks?:
+    | {
+        label: string;
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  headerCtaLabel: string;
+  headerCtaHref: string;
+  footerTagline?: string | null;
+  footerColumns?:
+    | {
+        title: string;
+        links?:
+          | {
+              label: string;
+              href: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  footerBottomLine?: string | null;
+  phone?: string | null;
+  whatsappUrl?: string | null;
+  whatsappIcon?: (string | null) | Media;
+  leadCapture: {
+    eyebrow: string;
+    title: string;
+    description?: string | null;
+  };
+  contactForm: {
+    nameLabel: string;
+    phoneLabel: string;
+    phonePlaceholder: string;
+    stateLabel: string;
+    stateOptionalLabel: string;
+    statePlaceholder: string;
+    stateOptions?:
+      | {
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    consentText?: string | null;
+    submitLabel: string;
+    sendingLabel: string;
+    successMessage: string;
+    invalidPhoneMessage?: string | null;
+    errorMessage?: string | null;
+  };
+  home: {
+    heroTitle: string;
+    heroEmphasis: string;
+    heroDescription?: string | null;
+    heroPrimaryLabel: string;
+    heroPrimaryHref: string;
+    heroSecondaryLabel: string;
+    heroSecondaryHref: string;
+    heroServicesLabel: string;
+    heroGalleryLabel: string;
+    heroServices?:
+      | {
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    heroSlides?:
+      | {
+          label: string;
+          images?:
+            | {
+                image: string | Media;
+                alt: string;
+                label: string;
+                id?: string | null;
+              }[]
+            | null;
+          id?: string | null;
+        }[]
+      | null;
+    featuredTitle: string;
+    featuredLinkLabel: string;
+    featuredSpaces?:
+      | {
+          title: string;
+          image: string | Media;
+          alt: string;
+          large?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+    deliverablesTitle: string;
+    deliverablesEmphasis?: string | null;
+    deliverablesLinkLabel: string;
+    deliverables?:
+      | {
+          title: string;
+          image: string | Media;
+          alt: string;
+          id?: string | null;
+        }[]
+      | null;
+    storyTitle: string;
+    storyEmphasis: string;
+    storyDescription?: string | null;
+    storyLinkLabel: string;
+    storyImages?:
+      | {
+          image: string | Media;
+          alt: string;
+          id?: string | null;
+        }[]
+      | null;
+    processTitle: string;
+    processEmphasis: string;
+    processSteps?:
+      | {
+          number: string;
+          title: string;
+          detail?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    processLinkLabel: string;
+    processVideo: string | Media;
+    processVideoPoster: string | Media;
+    processVideoLabel: string;
+    processVideoLinkLabel: string;
+    contactTitle: string;
+    contactEmphasis: string;
+    contactDescription?: string | null;
+  };
+  work: {
+    title: string;
+    emphasis: string;
+    description?: string | null;
+    galleryLabel: string;
+    categories?:
+      | {
+          title: string;
+          id?: string | null;
+        }[]
+      | null;
+    ctaTitle: string;
+    ctaEmphasis: string;
+    ctaLabel: string;
+  };
+  guidesHeading: string;
+  guidesEmphasis: string;
+  guidesDescription?: string | null;
+  guidesReadMoreLabel: string;
+  guidesBackLabel: string;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header".
  */
 export interface Header {
@@ -1681,6 +2023,214 @@ export interface Footer {
     | null;
   updatedAt?: string | null;
   createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "website_select".
+ */
+export interface WebsiteSelect<T extends boolean = true> {
+  name?: T;
+  tagline?: T;
+  description?: T;
+  siteUrl?: T;
+  brandIcon?: T;
+  country?: T;
+  locale?: T;
+  currency?: T;
+  defaultSocialImage?: T;
+  socialLinks?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  homeSEO?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  workSEO?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  guidesSEO?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  headerLinks?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  headerCtaLabel?: T;
+  headerCtaHref?: T;
+  footerTagline?: T;
+  footerColumns?:
+    | T
+    | {
+        title?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  footerBottomLine?: T;
+  phone?: T;
+  whatsappUrl?: T;
+  whatsappIcon?: T;
+  leadCapture?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        description?: T;
+      };
+  contactForm?:
+    | T
+    | {
+        nameLabel?: T;
+        phoneLabel?: T;
+        phonePlaceholder?: T;
+        stateLabel?: T;
+        stateOptionalLabel?: T;
+        statePlaceholder?: T;
+        stateOptions?:
+          | T
+          | {
+              label?: T;
+              id?: T;
+            };
+        consentText?: T;
+        submitLabel?: T;
+        sendingLabel?: T;
+        successMessage?: T;
+        invalidPhoneMessage?: T;
+        errorMessage?: T;
+      };
+  home?:
+    | T
+    | {
+        heroTitle?: T;
+        heroEmphasis?: T;
+        heroDescription?: T;
+        heroPrimaryLabel?: T;
+        heroPrimaryHref?: T;
+        heroSecondaryLabel?: T;
+        heroSecondaryHref?: T;
+        heroServicesLabel?: T;
+        heroGalleryLabel?: T;
+        heroServices?:
+          | T
+          | {
+              label?: T;
+              id?: T;
+            };
+        heroSlides?:
+          | T
+          | {
+              label?: T;
+              images?:
+                | T
+                | {
+                    image?: T;
+                    alt?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+        featuredTitle?: T;
+        featuredLinkLabel?: T;
+        featuredSpaces?:
+          | T
+          | {
+              title?: T;
+              image?: T;
+              alt?: T;
+              large?: T;
+              id?: T;
+            };
+        deliverablesTitle?: T;
+        deliverablesEmphasis?: T;
+        deliverablesLinkLabel?: T;
+        deliverables?:
+          | T
+          | {
+              title?: T;
+              image?: T;
+              alt?: T;
+              id?: T;
+            };
+        storyTitle?: T;
+        storyEmphasis?: T;
+        storyDescription?: T;
+        storyLinkLabel?: T;
+        storyImages?:
+          | T
+          | {
+              image?: T;
+              alt?: T;
+              id?: T;
+            };
+        processTitle?: T;
+        processEmphasis?: T;
+        processSteps?:
+          | T
+          | {
+              number?: T;
+              title?: T;
+              detail?: T;
+              id?: T;
+            };
+        processLinkLabel?: T;
+        processVideo?: T;
+        processVideoPoster?: T;
+        processVideoLabel?: T;
+        processVideoLinkLabel?: T;
+        contactTitle?: T;
+        contactEmphasis?: T;
+        contactDescription?: T;
+      };
+  work?:
+    | T
+    | {
+        title?: T;
+        emphasis?: T;
+        description?: T;
+        galleryLabel?: T;
+        categories?:
+          | T
+          | {
+              title?: T;
+              id?: T;
+            };
+        ctaTitle?: T;
+        ctaEmphasis?: T;
+        ctaLabel?: T;
+      };
+  guidesHeading?: T;
+  guidesEmphasis?: T;
+  guidesDescription?: T;
+  guidesReadMoreLabel?: T;
+  guidesBackLabel?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

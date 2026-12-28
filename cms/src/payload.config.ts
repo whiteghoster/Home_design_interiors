@@ -8,9 +8,13 @@ import { Categories } from './collections/Categories'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
+import { Guides } from './collections/Guides'
+import { Inquiries } from './collections/Inquiries'
+import { Projects } from './collections/Projects'
 import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
 import { Header } from './Header/config'
+import { Website } from './globals/Website'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
@@ -58,11 +62,11 @@ export default buildConfig({
   // This config helps us configure global or default features that the other editors can inherit
   editor: defaultLexical,
   db: mongooseAdapter({
-    url: process.env.DATABASE_URL || 'mongodb+srv://anshumanprajapati575_db_user:K1HTxmCv0bBbb8i0@cluster0.qxovfrc.mongodb.net/',
+    url: process.env.DATABASE_URL!,
   }),
-  collections: [Pages, Posts, Media, Categories, Users],
+  collections: [Pages, Posts, Guides, Projects, Inquiries, Media, Categories, Users],
   cors: [getServerSideURL()].filter(Boolean),
-  globals: [Header, Footer],
+  globals: [Website, Header, Footer],
   plugins,
   secret: process.env.PAYLOAD_SECRET,
   sharp,

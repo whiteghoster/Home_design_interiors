@@ -1,14 +1,15 @@
-import type { MetadataRoute } from 'next'
-import { SITE } from '@/lib/site-config'
+import type { MetadataRoute } from "next";
+import { getWebsiteContent } from "@/lib/payload";
 
-export default function robots(): MetadataRoute.Robots {
-  const siteUrl = SITE.siteUrl?.replace(/\/$/, '')
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const site = await getWebsiteContent();
+  const siteUrl = site.siteUrl?.replace(/\/$/, "");
 
   return {
     rules: {
-      userAgent: '*',
-      allow: '/',
+      userAgent: "*",
+      allow: "/",
     },
-    ...(siteUrl ? { sitemap: siteUrl + '/sitemap.xml' } : {}),
-  }
+    ...(siteUrl ? { sitemap: siteUrl + "/sitemap.xml" } : {}),
+  };
 }

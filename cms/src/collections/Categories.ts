@@ -14,6 +14,8 @@ export const Categories: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'title',
+    description:
+      'Template categories; web portfolio grouping is edited in Website content and Projects.',
   },
   fields: [
     {

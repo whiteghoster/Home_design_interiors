@@ -48,6 +48,8 @@ export const Posts: CollectionConfig<'posts'> = {
     },
   },
   admin: {
+    description:
+      'Payload template posts. The sibling web app uses the Guides collection for editorial articles.',
     defaultColumns: ['title', 'slug', 'updatedAt'],
     livePreview: {
       url: ({ data, req }) =>

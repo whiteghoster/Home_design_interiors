@@ -1,13 +1,27 @@
-import { HomePage } from '@/components/home/homepage'
-import { createPageMetadata } from '@/lib/metadata'
+import { HomePage } from "@/components/home/homepage";
+import { createPageMetadata } from "@/lib/metadata";
+import { getWebsiteContent, payloadMediaUrl } from "@/lib/payload";
 
-export const metadata = createPageMetadata({
-  title: 'Home Interiors, Kitchens & Custom Storage',
-  description: 'Home Design Interiors creates thoughtful home interiors, fitted kitchens and custom storage shaped around the way you live. Explore our projects and plan your home.',
-  path: '/',
-  imageAlt: 'A warm, thoughtfully designed living room by Home Design Interiors',
-})
+export async function generateMetadata() {
+  const site = await getWebsiteContent();
+  const seo = site.homeSEO;
+  const image = payloadMediaUrl(seo?.image || site.defaultSocialImage);
+  const imageAlt =
+    typeof seo?.image === "object" ? seo.image?.alt || site.name : site.name;
 
-export default function Page() {
-  return <HomePage />
+  return createPageMetadata({
+    title: seo?.title || site.name || "Home Design Interiors",
+    description: seo?.description || site.description || "",
+    path: "/",
+    image: image || undefined,
+    imageAlt: imageAlt || "Home interior design",
+    siteName: site.name,
+    locale: site.locale,
+    siteUrl: site.siteUrl,
+  });
+}
+
+export default async function Page() {
+  const content = await getWebsiteContent();
+  return <HomePage content={content} />;
 }

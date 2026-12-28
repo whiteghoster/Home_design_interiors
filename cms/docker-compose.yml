@@ -1,19 +1,21 @@
-version: '3'
-
 services:
   payload:
     image: node:22.23.5-alpine
     ports:
-      - '3000:3000'
+      - '3001:3001'
     volumes:
       - .:/home/node/app
       - node_modules:/home/node/app/node_modules
     working_dir: /home/node/app/
-    command: sh -c "yarn install && yarn dev"
+    command: sh -c "corepack pnpm install && corepack pnpm dev"
     depends_on:
       - mongo
     env_file:
       - .env
+    environment:
+      DATABASE_URL: mongodb://mongo:27017/home-design-interiors
+      NEXT_PUBLIC_SERVER_URL: http://localhost:3001
+      PORT: 3001
 
   mongo:
     image: mongo:latest

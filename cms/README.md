@@ -42,9 +42,25 @@ pnpx create-payload-app my-project -t website
 1. First [clone the repo](#clone) if you have not done so already
 1. `cd my-project && cp .env.example .env` to copy the example environment variables
 1. `pnpm install && pnpm dev` to install dependencies and start the dev server
-1. open `http://localhost:3000` to open the app in your browser
+1. open `http://localhost:3001` to open the app in your browser
 
 That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
+
+## Home Design Interiors web connection
+
+The public site runs from the sibling web/ app. Payload serves its public API at the CMS origin, and the web app reads the website global, published projects, and published guides collections. Media records and uploaded files come from Payload's media collection.
+
+For the public web app, edit Website content, Projects, Guides, and Media in Payload Admin. The template Pages, Posts, Header, and Footer entries remain for the CMS starter frontend and do not control web/.
+
+For local development, create .env from .env.example, start MongoDB, and run the CMS on port 3001 with pnpm dev.
+
+In web/, create .env.local from .env.example and run pnpm dev on port 3000. Set PAYLOAD_URL to the CMS origin. For the local Docker database, import the current site's copy and media with `pnpm seed:website:docker` from cms/; this pins the seed command to the MongoDB service exposed on localhost:27017.
+
+The website's inquiry submissions are stored in Payload's Inquiries collection in the same MongoDB database. Set `INQUIRY_API_SECRET` to the same value in cms/.env and web/.env.local; the web API uses it for server-to-server writes, while inquiry reads stay restricted to authenticated CMS users.
+
+The import creates the initial Website content global, portfolio items, and missing media. It does not overwrite records that already exist, so rerunning it preserves edits made in Payload Admin. New guide articles and portfolio updates can then be published from Payload Admin; the web app reads published CMS content on request.
+
+Payload media files are stored in cms/public/media by default; MEDIA_DIR can point to another directory. Production deployments must persist that directory or configure a Payload storage adapter so uploaded files remain available across deploys.
 
 ## How it works
 
