@@ -1,7 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { AutoplayVideo } from '@/components/media/autoplay-video'
+import { ArrowRight } from 'lucide-react'
 import { createPageMetadata } from '@/lib/metadata'
 
 export const metadata = createPageMetadata({
@@ -12,55 +11,73 @@ export const metadata = createPageMetadata({
 })
 
 const projects = [
-  { title: 'A connected living space', category: 'Living', image: 'hero-living.webp', alt: 'A layered living room with a sculpted ceiling and warm lighting', shape: 'wide' },
-  { title: 'A brighter everyday kitchen', category: 'Kitchen', image: 'kitchen-white.webp', alt: 'A bright kitchen with white cabinetry and an illuminated backsplash', shape: 'standard' },
-  { title: 'Built-in bedroom wardrobes', category: 'Bedroom', image: 'bedroom-wardrobe.webp', alt: 'Fitted wardrobes and a softly upholstered headboard in a calm bedroom', shape: 'standard' },
-  { title: 'Stone and timber bathroom', category: 'Bathroom', image: 'bathroom-stone.webp', alt: 'A stone bathroom with a glass shower and timber vanity', shape: 'standard' },
-  { title: 'Living room, layered for comfort', category: 'Living', image: 'living-room-window.webp', alt: 'A complete living room with generous seating and warm ceiling lighting', shape: 'standard' },
-  { title: 'A feature wall in warm light', category: 'Details', image: 'media-wall.webp', alt: 'An illuminated decorative wall panel beside a fluted timber finish', shape: 'wide' },
-  { title: 'A fitted kitchen, made to measure', category: 'Kitchen', image: 'kitchen-grey.webp', alt: 'A fitted kitchen with pale cabinetry and a practical corner layout', shape: 'standard' },
-  { title: 'Storage that feels part of the room', category: 'Storage', image: 'bedroom-storage.webp', alt: 'A bedroom with integrated wardrobe storage and warm timber detail', shape: 'standard' },
-  { title: 'A quiet bedroom retreat', category: 'Bedroom', image: 'bedroom-suite.webp', alt: 'A finished bedroom with a custom wardrobe and layered lighting', shape: 'standard' },
-  { title: 'An easy arrival home', category: 'Details', image: 'entryway.webp', alt: 'A softly lit hallway with warm wood flooring and a decorative wall', shape: 'wide' },
-  { title: 'A light-filled work space', category: 'Work space', image: 'office-glass.webp', alt: 'A bright work space divided by a black-framed glass partition', shape: 'standard' },
-  { title: 'Living and display, together', category: 'Living', image: 'lounge-detail.webp', alt: 'A lounge with a timber feature wall and integrated display shelves', shape: 'standard' },
-  { title: 'A complete home, ready to live in', category: 'Full home', image: 'full-home.webp', alt: 'A finished room with coordinated wall, ceiling and lighting details', shape: 'standard' },
-  { title: 'Wardrobes in natural light', category: 'Storage', image: 'wardrobe-sunlight.webp', alt: 'A sunlit room with a full wall of fitted wardrobes', shape: 'wide' },
-  { title: 'A shared space for the team', category: 'Work space', image: 'office-meeting.webp', alt: 'A glass-partitioned meeting room with a shared table and chairs', shape: 'standard' },
-  { title: 'A lounge with a clear point of view', category: 'Living', image: 'lounge-end.webp', alt: 'A lounge with dark seating, warm wood and a bright ceiling detail', shape: 'standard' },
-  { title: 'Clean lines in the kitchen', category: 'Kitchen', image: 'kitchen-corner.webp', alt: 'A white fitted kitchen with clean cabinetry and a practical counter layout', shape: 'standard' },
-  { title: 'Storage and light through the hall', category: 'Details', image: 'hallway-storage.webp', alt: 'A hallway with integrated storage and warm accent lighting', shape: 'wide' },
-  { title: 'A dining space with texture', category: 'Dining', image: 'dining-detail.webp', alt: 'A dining table in front of a warm decorative wall and display area', shape: 'standard' },
-  { title: 'A bedroom with a view', category: 'Bedroom', image: 'bedroom-window.webp', alt: 'A bedroom with a wide window, upholstered headboard and layered lighting', shape: 'standard' },
-  { title: 'Lighting that shapes the room', category: 'Details', image: 'ceiling-detail.webp', alt: 'A living room ceiling with layered lighting and a detailed finish', shape: 'standard' },
-  { title: 'A warm timber vanity', category: 'Bathroom', image: 'bathroom-wood.webp', alt: 'A compact bathroom with a timber vanity and stone finishes', shape: 'wide' },
-  { title: 'A bedroom finished with care', category: 'Bedroom', image: 'bedroom-headboard.webp', alt: 'A custom upholstered headboard under warm cove lighting', shape: 'standard' },
-  { title: 'Warm wood and open living', category: 'Living', image: 'open-living.webp', alt: 'A living room with timber flooring, warm lighting and a decorative wall', shape: 'standard' },
+  { image: 'project-01.webp', alt: 'An illuminated feature wall with a floral panel and dark timber finish', shape: 'tall', section: 'Details & dining' },
+  { image: 'project-02.webp', alt: 'A bright living room with a wall-mounted television and low console', shape: 'tall', section: 'Living spaces' },
+  { image: 'project-03.webp', alt: 'A finished living room with a curved wall niche and warm lighting', shape: 'tall', section: 'Living spaces' },
+  { image: 'project-04.webp', alt: 'A white interior with arched wall detailing and a sculptural sconce', shape: 'tall', section: 'Details & dining' },
+  { image: 'project-05.webp', alt: 'A warmly lit hallway with wood flooring and a glass door', shape: 'tall', section: 'Details & dining' },
+  { image: 'project-06.webp', alt: 'A living room with layered ceiling lighting and seating during setup', shape: 'wide', section: 'Living spaces' },
+  { image: 'project-07.webp', alt: 'A hallway with a colorful tree mural and a small console', shape: 'tall', section: 'Details & dining' },
+  { image: 'project-08.webp', alt: 'A living room with a decorative wall, furniture and warm ceiling lights', shape: 'wide', section: 'Living spaces' },
+  { image: 'project-09.webp', alt: 'A bright corridor leading into a finished interior', shape: 'tall', section: 'Details & dining' },
+  { image: 'project-10.webp', alt: 'A bedroom with a large window and patterned bedding', shape: 'wide', section: 'Bedrooms & storage' },
+  { image: 'project-11.webp', alt: 'A compact room arranged with a desk, chair and storage cabinetry', shape: 'tall', section: 'Workspaces' },
+  { image: 'project-12.webp', alt: 'A bedroom with fitted wardrobes, a bed and a ceiling fan', shape: 'wide', section: 'Bedrooms & storage' },
+  { image: 'project-13.webp', alt: 'A bedroom with patterned bedding and a wall poster', shape: 'tall', section: 'Bedrooms & storage' },
+  { image: 'project-14.webp', alt: 'A kitchen with upper and lower cabinets and a countertop', shape: 'wide', section: 'Kitchens' },
+  { image: 'project-15.webp', alt: 'An open room with glass doors, wood flooring and a recessed ceiling', shape: 'tall', section: 'Living spaces' },
+  { image: 'project-16.webp', alt: 'A compact bathroom with a timber vanity and dark stone finishes', shape: 'tall', section: 'Bathrooms' },
+  { image: 'project-17.webp', alt: 'A bedroom with fitted wardrobes and a bed beside the window', shape: 'tall', section: 'Bedrooms & storage' },
+  { image: 'project-18.webp', alt: 'A bedroom with a fitted wardrobe, bed and layered ceiling lighting', shape: 'tall', section: 'Bedrooms & storage' },
+  { image: 'project-19.webp', alt: 'A home office with desks behind a black-framed glass partition', shape: 'wide', section: 'Workspaces' },
+  { image: 'project-20.webp', alt: 'A living room with dark sofas, timber flooring and a lit display wall', shape: 'wide', section: 'Living spaces' },
+  { image: 'project-21.webp', alt: 'A glass-partitioned office with a meeting table and wood flooring', shape: 'tall', section: 'Workspaces' },
+  { image: 'project-22.webp', alt: 'A bright office with desks and black-framed glass partitions', shape: 'wide', section: 'Workspaces' },
+  { image: 'project-23.webp', alt: 'A glass-framed office doorway opening to a wood floor', shape: 'tall', section: 'Workspaces' },
+  { image: 'project-24.webp', alt: 'A bedroom with a television feature wall and patterned wallpaper', shape: 'standard', section: 'Bedrooms & storage' },
+  { image: 'project-25.webp', alt: 'A shared office with desks, chairs and a glass partition', shape: 'wide', section: 'Workspaces' },
+  { image: 'project-26.webp', alt: 'A living room with timber flooring, a glass partition and warm lighting', shape: 'wide', section: 'Living spaces' },
+  { image: 'project-27.webp', alt: 'A bright meeting room with desks and black-framed windows', shape: 'wide', section: 'Workspaces' },
+  { image: 'project-28.webp', alt: 'A lounge with dark seating, timber flooring and linear ceiling lights', shape: 'tall', section: 'Living spaces' },
+  { image: 'project-29.webp', alt: 'A white kitchen with built-in dark appliances and a tiled backsplash', shape: 'tall', section: 'Kitchens' },
+  { image: 'project-30.webp', alt: 'A bedroom with a window, wardrobe and patterned bedding', shape: 'wide', section: 'Bedrooms & storage' },
+  { image: 'project-31.webp', alt: 'A fitted kitchen with white cabinets and a long corner counter', shape: 'tall', section: 'Kitchens' },
+  { image: 'project-32.webp', alt: 'A bright fitted kitchen with white cabinetry and dark appliances', shape: 'tall', section: 'Kitchens' },
+  { image: 'project-33.webp', alt: 'A bathroom with a dark vanity, stone walls and a window', shape: 'tall', section: 'Bathrooms' },
+  { image: 'project-34.webp', alt: 'A fitted kitchen with pale cabinetry and an illuminated backsplash', shape: 'tall', section: 'Kitchens' },
+  { image: 'project-35.webp', alt: 'A bedroom with fitted storage, a bed and warm ceiling lighting', shape: 'tall', section: 'Bedrooms & storage' },
+  { image: 'project-36.webp', alt: 'A bathroom with a glass shower and marble-look wall finishes', shape: 'tall', section: 'Bathrooms' },
+  { image: 'project-37.webp', alt: 'A compact bathroom with a timber vanity and stone surfaces', shape: 'tall', section: 'Bathrooms' },
+  { image: 'project-38.webp', alt: 'A compact fitted kitchen with pale cabinets and a corner counter', shape: 'tall', section: 'Kitchens' },
+  { image: 'project-39.webp', alt: 'A built-in wardrobe and dressing area with overhead lighting', shape: 'tall', section: 'Bedrooms & storage' },
+  { image: 'project-40.webp', alt: 'A narrow hallway with a mirror, console and warm lighting', shape: 'tall', section: 'Details & dining' },
+  { image: 'project-41.webp', alt: 'A bedroom with fitted wardrobes and a neutral upholstered bed', shape: 'wide', section: 'Bedrooms & storage' },
+  { image: 'project-42.webp', alt: 'A bedroom with a wall-mounted television and built-in wardrobes', shape: 'wide', section: 'Bedrooms & storage' },
+  { image: 'project-43.webp', alt: 'A bedroom with a fitted wardrobe, television and ceiling fan', shape: 'wide', section: 'Bedrooms & storage' },
+  { image: 'project-44.webp', alt: 'A living room with a glass partition and layered lighting', shape: 'wide', section: 'Living spaces' },
+  { image: 'project-45.webp', alt: 'A living room with a large window, light sofas and a media wall', shape: 'wide', section: 'Living spaces' },
+  { image: 'project-46.webp', alt: 'A living room with timber flooring, sofas and a television wall', shape: 'wide', section: 'Living spaces' },
+  { image: 'project-47.webp', alt: 'A dining room with a round table and upholstered chairs', shape: 'tall', section: 'Details & dining' },
+  { image: 'project-48.webp', alt: 'A room in progress with a curved feature wall and unfinished cabinetry', shape: 'wide', section: 'Living spaces' },
+  { image: 'project-49.webp', alt: 'A bedroom with a custom upholstered headboard and wall lights', shape: 'wide', section: 'Bedrooms & storage' },
+  { image: 'project-50.webp', alt: 'A bedroom with a centered bed, wardrobe and layered ceiling lighting', shape: 'tall', section: 'Bedrooms & storage' },
+  { image: 'project-51.webp', alt: 'A finished interior with a detailed ceiling and warm lighting', shape: 'tall', section: 'Details & dining' },
+  { image: 'project-52.webp', alt: 'A room with a decorative ceiling and a feature wall in progress', shape: 'tall', section: 'Details & dining' },
+  { image: 'project-53.webp', alt: 'A simple room with white built-in storage and timber accents', shape: 'tall', section: 'Details & dining' },
+  { image: 'project-54.webp', alt: 'A narrow hallway with wood flooring and a bright doorway', shape: 'portrait', section: 'Details & dining' },
+  { image: 'project-55.webp', alt: 'A built-in wardrobe wall with pale doors and warm trim', shape: 'tall', section: 'Bedrooms & storage' },
+  { image: 'project-56.webp', alt: 'An illuminated sculptural wall feature in a dark hallway', shape: 'portrait', section: 'Details & dining' },
+  { image: 'project-57.webp', alt: 'A bathroom shower with glass doors and a timber vanity', shape: 'tall', section: 'Bathrooms' },
+  { image: 'project-58.webp', alt: 'A curved timber door set into a pale wall', shape: 'tall', section: 'Details & dining' },
+  { image: 'project-59.webp', alt: 'An illuminated sculptural art panel in a dark alcove', shape: 'portrait', section: 'Details & dining' },
 ]
 
-const videos = [
-  {
-    title: 'A walk through the finished room',
-    detail: 'Completed interior',
-    src: '/images/work/videos/room-walkthrough.mp4',
-    poster: '/images/work/bedroom-suite.webp',
-    label: 'Walkthrough video of a finished bedroom with integrated storage and layered lighting',
-  },
-  {
-    title: 'A feature takes shape',
-    detail: 'On site',
-    src: '/images/work/videos/feature-wall-install.mp4',
-    poster: '/images/work/media-wall.webp',
-    label: 'On-site video of a decorative feature wall being installed',
-  },
-  {
-    title: 'Details built by hand',
-    detail: 'On site',
-    src: '/images/work/videos/ceiling-install.mp4',
-    poster: '/images/work/ceiling-detail.webp',
-    label: 'On-site video of a ceiling detail being installed',
-  },
-]
+const sectionOrder = ['Living spaces', 'Bedrooms & storage', 'Kitchens', 'Bathrooms', 'Workspaces', 'Details & dining']
+const gallerySections = sectionOrder.map((title) => ({
+  title,
+  id: title.toLowerCase().replaceAll(' ', '-').replace('&', 'and'),
+  projects: projects.filter((project) => project.section === title),
+}))
 
 export default function WorkPage() {
   return (
@@ -70,51 +87,29 @@ export default function WorkPage() {
           <h1 id="work-page-title">Homes, from room <em>to room.</em></h1>
           <p>Completed home interiors, kitchens, bedrooms, bathrooms and custom storage, created around everyday life.</p>
         </div>
-        <div className="work-page-categories" aria-label="Work categories">
-          <span>Full-home interiors</span><span>Kitchens</span><span>Bedrooms</span><span>Bathrooms</span><span>Custom storage</span>
-        </div>
       </section>
 
-      <section className="work-video-section section-pad" aria-labelledby="work-video-title">
+      <section className="portfolio-section section-pad" aria-label="Interior design project gallery">
         <div className="page-wrap">
-          <div className="section-heading">
-            <div>
-              <h2 id="work-video-title">Walk through the <em>work.</em></h2>
-            </div>
-            <p className="section-intro">From on-site details to the finished room.</p>
-          </div>
-          <div className="work-video-grid">
-            {videos.map((video) => (
-              <figure className="work-video-card" key={video.src}>
-                <AutoplayVideo src={video.src} poster={video.poster} label={video.label} />
-                <figcaption><div><h3>{video.title}</h3><p>{video.detail}</p></div><ArrowUpRight size={17} aria-hidden="true" /></figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="portfolio-section section-pad" aria-labelledby="portfolio-title">
-        <div className="page-wrap">
-          <div className="section-heading">
-            <div>
-              <h2 id="portfolio-title">Made for everyday <em>living.</em></h2>
-            </div>
-            <p className="section-intro">A collection of the spaces and details we bring together.</p>
-          </div>
-          <div className="portfolio-gallery">
-            {projects.map((project) => (
-              <figure className={'portfolio-card portfolio-card-' + project.shape} key={project.image}>
-                <div className="portfolio-image">
-                  <Image src={'/images/work/' + project.image} alt={project.alt} fill sizes="(max-width: 600px) 50vw, (max-width: 1000px) 50vw, 34vw" />
-                </div>
-                <figcaption>
-                  <div><span>{project.category}</span><h3>{project.title}</h3></div>
-                  <ArrowUpRight size={17} aria-hidden="true" />
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          {gallerySections.map((section) => (
+            <section className="portfolio-gallery-section" aria-labelledby={section.id} key={section.id}>
+              <h2 id={section.id}>{section.title}</h2>
+              <div className="portfolio-gallery">
+                {section.projects.map((project) => (
+                  <figure className={'portfolio-card portfolio-card-' + project.shape} key={project.image}>
+                    <div className="portfolio-image">
+                      <Image
+                        src={'/images/work/gallery/' + project.image}
+                        alt={project.alt}
+                        fill
+                        sizes="(max-width: 760px) 50vw, 34vw"
+                      />
+                    </div>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          ))}
         </div>
       </section>
 

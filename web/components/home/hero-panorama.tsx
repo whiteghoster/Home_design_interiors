@@ -1,7 +1,6 @@
 'use client'
 
 import Image from 'next/image'
-import { Pause, Play } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 type HeroImage = {
@@ -163,17 +162,14 @@ const heroImageSets: HeroImageSet[] = [
 
 export function HeroPanorama() {
   const [activeSet, setActiveSet] = useState(0)
-  const [isPlaying, setIsPlaying] = useState(true)
 
   useEffect(() => {
-    if (!isPlaying) return
-
     const interval = window.setInterval(() => {
       setActiveSet((current) => (current + 1) % heroImageSets.length)
     }, 3000)
 
     return () => window.clearInterval(interval)
-  }, [isPlaying])
+  }, [])
 
   const [mainImage, leftImage, rightImage] = heroImageSets[activeSet]
 
@@ -181,14 +177,6 @@ export function HeroPanorama() {
     <div className="hero-panorama" role="group" aria-label="Selected interior design work" aria-live="off">
       <figure className="hero-photo hero-photo-main">
         <HeroCarouselPhoto image={mainImage} priority sizes="(max-width: 760px) 100vw, 48vw" />
-        <button
-          className="hero-carousel-toggle"
-          type="button"
-          aria-label={isPlaying ? 'Pause image rotation' : 'Resume image rotation'}
-          onClick={() => setIsPlaying((playing) => !playing)}
-        >
-          {isPlaying ? <Pause size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}
-        </button>
         <figcaption><span>01</span>{' '}{mainImage.label}</figcaption>
       </figure>
       <figure className="hero-photo hero-photo-left">
