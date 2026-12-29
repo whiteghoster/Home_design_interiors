@@ -13,7 +13,6 @@ services:
     env_file:
       - .env
     environment:
-      DATABASE_URL: mongodb://mongo:27017/home-design-interiors
       NEXT_PUBLIC_SERVER_URL: http://localhost:3001
       PORT: 3001
 
