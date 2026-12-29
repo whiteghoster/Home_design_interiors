@@ -71,7 +71,7 @@ export const mongoGridFSAdapter: Adapter = () => ({
       headers: {
         'Content-Length': String(file.length),
         'Content-Type': String(file.metadata?.contentType ?? mimeTypeFor(params.filename)),
-        'Cache-Control': 'public, max-age=31536000, immutable',
+        'Cache-Control': 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400',
       },
     })
   },
