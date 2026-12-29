@@ -7,6 +7,10 @@ import { slugField } from 'payload'
 
 export const Projects: CollectionConfig<'projects'> = {
   slug: 'projects',
+  labels: {
+    singular: 'Portfolio project',
+    plural: 'Portfolio projects',
+  },
   access: {
     create: authenticated,
     delete: authenticated,
@@ -14,6 +18,7 @@ export const Projects: CollectionConfig<'projects'> = {
     update: authenticated,
   },
   admin: {
+    group: 'Content',
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'sortOrder', 'updatedAt'],
     description: 'Portfolio items shown on the Work page and homepage.',
