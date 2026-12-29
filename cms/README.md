@@ -60,15 +60,15 @@ The website's inquiry submissions are stored in Payload's Inquiries collection i
 
 The import creates the initial Website content global, portfolio items, and missing media. It does not overwrite records that already exist, so rerunning it preserves edits made in Payload Admin. New guide articles and portfolio updates can then be published from Payload Admin; the web app reads published CMS content on request.
 
-Payload media files use cms/public/media locally. On Vercel, connect a Blob store to the CMS project; the Payload Vercel Blob adapter is enabled when `BLOB_READ_WRITE_TOKEN` is present. The adapter uses direct client uploads so large uploads avoid Vercel's server request size limit.
+Payload media files are stored in MongoDB GridFS in the same database as Payload content. The CMS serves files from GridFS, so Vercel does not need a Blob token or persistent local disk. The Vercel function request size limit still applies to new admin uploads.
 
 ### Deploying both apps to Vercel
 
-Create two Vercel projects from this repository: set the web project's Root Directory to `web/` and the CMS project's Root Directory to `cms/`. Use a hosted MongoDB connection string for `DATABASE_URL`, and attach a Vercel Blob store to the CMS project so Vercel supplies `BLOB_READ_WRITE_TOKEN`.
+Create two Vercel projects from this repository: set the web project's Root Directory to `web/` and the CMS project's Root Directory to `cms/`. Use the same hosted MongoDB connection string for `DATABASE_URL` in the CMS project and one-off seed or migration commands.
 
-For the CMS project, configure `DATABASE_URL`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SERVER_URL` (the public CMS origin), `INQUIRY_API_SECRET`, and `BLOB_READ_WRITE_TOKEN`. Set `PREVIEW_SECRET` if using draft preview links. `CRON_SECRET` is only needed if invoking Payload's jobs endpoint with Vercel Cron. For the web project, configure `PAYLOAD_URL` (the public CMS origin), `NEXT_PUBLIC_SITE_URL` (the public website origin), and the same `INQUIRY_API_SECRET` value used by CMS. Set these values before the first build and use Production scope; add Preview values if preview deployments should use separate domains or a separate database.
+For the CMS project, configure `DATABASE_URL`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SERVER_URL` (the public CMS origin), and `INQUIRY_API_SECRET`. Set `PREVIEW_SECRET` if using draft preview links. `CRON_SECRET` is only needed if invoking Payload's jobs endpoint with Vercel Cron. For the web project, configure `PAYLOAD_URL` (the public CMS origin), `NEXT_PUBLIC_SITE_URL` (the public website origin), and the same `INQUIRY_API_SECRET` value used by CMS. Set these values before the first build and use Production scope; add Preview values if preview deployments should use separate domains or a separate database.
 
-For a new production database, run `pnpm seed:website` once from `cms/` in a checkout that contains both `cms/` and `web/`. Give that one-off process the production `DATABASE_URL`, CMS `PAYLOAD_SECRET`, `NEXT_PUBLIC_SERVER_URL`, `BLOB_READ_WRITE_TOKEN`, and `NEXT_PUBLIC_SITE_URL` (the public web origin). It creates the Website content, projects, and missing media; it does not seed Guides. Do not seed an existing production database unless you want to add the missing website records and media.
+For a new production database, run `pnpm seed:website` once from `cms/` in a checkout that contains both `cms/` and `web/`. Give that one-off process the production `DATABASE_URL`, CMS `PAYLOAD_SECRET`, `NEXT_PUBLIC_SERVER_URL`, and `NEXT_PUBLIC_SITE_URL` (the public web origin). It creates the Website content, projects, and missing media; media bytes are written to MongoDB GridFS. It does not seed Guides. To migrate previously seeded local files, run `pnpm media:migrate:gridfs` from `cms/` with the same production `DATABASE_URL` after copying the matching `public/media` files into the CMS checkout.
 
 ### Production deployment
 

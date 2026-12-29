@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { getPayload } from 'payload'
 
 import config from '../payload.config'
+import { closeMongoGridFSConnection } from '../storage/mongoGridFS'
 import { projects, sectionOrder } from '../../../web/lib/portfolio-seed'
 import {
   deliverables,
@@ -345,4 +346,5 @@ for (const [index, project] of projects.entries()) {
 }
 
 payload.logger.info('Imported website content and ' + projects.length + ' portfolio projects.')
+await closeMongoGridFSConnection()
 await payload.destroy()

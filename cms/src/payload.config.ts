@@ -1,5 +1,5 @@
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
-import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
+import { cloudStoragePlugin } from '@payloadcms/plugin-cloud-storage'
 import sharp from 'sharp'
 import path from 'path'
 import { buildConfig, PayloadRequest } from 'payload'
@@ -19,6 +19,7 @@ import { Website } from './globals/Website'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
+import { mongoGridFSAdapter } from './storage/mongoGridFS'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -70,11 +71,10 @@ export default buildConfig({
   globals: [Website, Header, Footer],
   plugins: [
     ...plugins,
-    vercelBlobStorage({
-      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
-      collections: { media: true },
-      token: process.env.BLOB_READ_WRITE_TOKEN,
-      clientUploads: true,
+    cloudStoragePlugin({
+      collections: {
+        media: { adapter: mongoGridFSAdapter },
+      },
     }),
   ],
   secret: process.env.PAYLOAD_SECRET,
