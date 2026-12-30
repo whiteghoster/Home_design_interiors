@@ -146,7 +146,10 @@ type CollectionResult<T> = {
 
 async function payloadFetch<T>(path: string): Promise<T> {
   const response = await fetch(payloadOrigin + path, {
-    cache: "no-store",
+    // Public CMS content can be reused between visits. Refresh hourly so
+    // normal requests don't wait on Payload; CMS edits may take up to an hour
+    // to appear unless the cache is explicitly invalidated.
+    next: { revalidate: 3600, tags: ["payload-content"] },
     headers: { Accept: "application/json" },
   });
   if (!response.ok) {
