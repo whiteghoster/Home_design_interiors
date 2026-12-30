@@ -3,9 +3,9 @@ const payloadURL = new URL(process.env.PAYLOAD_URL || "http://localhost:3001");
 
 const nextConfig = {
   images: {
-    formats: ["image/avif", "image/webp"],
-    deviceSizes: [360, 480, 640, 750, 828, 960, 1080, 1200, 1600],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    formats: ["image/webp"],
+    deviceSizes: [360, 480, 640, 828, 1080, 1600],
+    imageSizes: [32, 64, 128, 256, 384],
     remotePatterns: [
       {
         protocol: payloadURL.protocol.replace(":", ""),
